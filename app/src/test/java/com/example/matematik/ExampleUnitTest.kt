@@ -38,4 +38,10 @@ class ExampleUnitTest {
         val res = parser.evaluateWithSteps("(12 + 5")
         assertTrue(res is ParseResult.Error)
     }
+
+    @Test
+    fun invalidCharactersAndEmptyInput_returnError() {
+        assertTrue(parser.evaluateWithSteps("") is ParseResult.Error)
+        assertTrue(parser.evaluateWithSteps("12 + ?") is ParseResult.Error)
+    }
 }
